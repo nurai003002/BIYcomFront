@@ -1,0 +1,145 @@
+.buildings__all {
+  flex-shrink: 0;
+  font-size: 15px;
+}
+
+.buildings__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--gap);
+}
+
+.building-card {
+  border-radius: var(--r-xl);
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid var(--line);
+  transition: box-shadow 0.3s var(--ease), transform 0.3s var(--ease), border-color 0.3s var(--ease);
+}
+
+.building-card:hover {
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-4px);
+  border-color: transparent;
+}
+
+.building-card__media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+}
+
+.building-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s var(--ease);
+}
+
+.building-card:hover .building-card__media img {
+  transform: scale(1.05);
+}
+
+.building-card__status {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 999px;
+  color: #fff;
+  letter-spacing: 0.01em;
+}
+.status--progress {
+  background: rgba(47, 158, 94, 0.95);
+}
+.status--done {
+  background: rgba(20, 22, 15, 0.85);
+}
+
+.building-card__chip {
+  position: absolute;
+  bottom: 14px;
+  left: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(6px);
+  padding: 7px 12px;
+  border-radius: 999px;
+}
+
+.building-card__body {
+  padding: 22px 24px 24px;
+}
+
+.building-card__top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.building-card__name {
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.building-card__loc {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+
+.building-card__meta {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin: 18px 0 22px;
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.building-card__meta div {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.building-card__meta-label {
+  font-size: 12.5px;
+  color: var(--muted-2);
+}
+
+.building-card__meta-value {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.building-card__price {
+  color: var(--green-700);
+}
+
+.building-card__btn {
+  width: 100%;
+}
+
+@media (max-width: 700px) {
+  .buildings__grid {
+    grid-template-columns: 1fr;
+  }
+  .buildings__all {
+    display: none;
+  }
+}

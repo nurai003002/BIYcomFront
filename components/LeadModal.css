@@ -1,0 +1,149 @@
+.lead-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(12, 20, 15, 0.55);
+  backdrop-filter: blur(4px);
+  animation: lead-fade 0.2s var(--ease);
+}
+
+@keyframes lead-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+.lead-modal {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  background: #fff;
+  border-radius: var(--r-xl);
+  padding: 34px 32px 30px;
+  box-shadow: var(--shadow-lg);
+  animation: lead-pop 0.25s var(--ease);
+}
+
+@keyframes lead-pop {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+  }
+}
+
+.lead-modal__close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  font-size: 14px;
+  color: var(--muted);
+  background: var(--card-soft);
+  transition: background 0.2s var(--ease), color 0.2s var(--ease);
+}
+
+.lead-modal__close:hover {
+  background: var(--green-soft);
+  color: var(--green-700);
+}
+
+.lead-modal__title {
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.lead-modal__sub {
+  margin-top: 8px;
+  font-size: 14px;
+  color: var(--muted);
+  max-width: 34ch;
+}
+
+.lead-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 22px;
+}
+
+.lead-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.lead-field span {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.lead-field input,
+.lead-field textarea {
+  font-family: inherit;
+  font-size: 14.5px;
+  color: var(--ink);
+  padding: 12px 14px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-sm);
+  background: var(--bg);
+  transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+  resize: vertical;
+}
+
+.lead-field input:focus,
+.lead-field textarea:focus {
+  outline: none;
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px var(--green-tint);
+}
+
+.lead-field input::placeholder,
+.lead-field textarea::placeholder {
+  color: var(--muted-2);
+}
+
+.lead-error {
+  font-size: 13.5px;
+  color: #c0392b;
+  background: #fdecea;
+  border-radius: var(--r-sm);
+  padding: 10px 12px;
+}
+
+.lead-consent {
+  font-size: 11.5px;
+  color: var(--muted-2);
+  text-align: center;
+  margin-top: 2px;
+}
+
+/* success */
+.lead-success {
+  text-align: center;
+  padding-top: 6px;
+}
+
+.lead-success__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: var(--green-soft);
+  color: var(--green-700);
+  margin-bottom: 18px;
+}
+
+.lead-success .lead-modal__sub {
+  margin-inline: auto;
+  margin-bottom: 22px;
+}
