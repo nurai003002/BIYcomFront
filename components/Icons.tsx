@@ -127,16 +127,12 @@ export const solutionIcon = {
 }
 
 export const Logo = ({ className }: { className?: string }) => (
-  <span className={className} style={{ display: 'inline-flex', alignItems: 'center', gap: 9 }}>
-    <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden>
-      <rect width="32" height="32" rx="7" fill="var(--green)" />
-      <path
-        d="M10 8h7.2c3 0 5 1.5 5 4.2 0 1.7-.9 2.9-2.4 3.5 1.9.5 3 1.9 3 4 0 3-2.2 4.3-5.4 4.3H10V8zm4 6.4h2.6c1.2 0 1.9-.6 1.9-1.6s-.7-1.5-1.9-1.5H14v3.1zm0 6.2h2.9c1.3 0 2-.6 2-1.7 0-1.1-.7-1.7-2.1-1.7H14v3.4z"
-        fill="#fff"
-      />
-    </svg>
-    <span style={{ fontWeight: 800, fontSize: 19, letterSpacing: '-0.02em' }}>
-      BIY<span style={{ color: 'var(--green)' }}>.</span>COM
-    </span>
-  </span>
+  <img
+    className={className}
+    src="/logo.png"
+    alt="BIY.COM"
+    width={157}
+    height={30}
+    style={{ height: 30, width: 'auto', display: 'block' }}
+  />
 )
