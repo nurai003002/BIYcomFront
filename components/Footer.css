@@ -78,10 +78,13 @@
   border-bottom: 1px solid rgba(255, 255, 255, 0.09);
 }
 
+/* Full-colour logo on a light chip — readable on the dark footer and
+   keeps the brand colours (a white silhouette would flatten the icon). */
 .footer__logo {
-  filter: brightness(0) invert(1);
   width: fit-content;
-  opacity: 0.95;
+  background: #fff;
+  padding: 8px 12px;
+  border-radius: 10px;
 }
 
 .footer__tagline {
