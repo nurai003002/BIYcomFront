@@ -11,9 +11,12 @@ COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 ENV NEXT_TELEMETRY_DISABLED=1
 # The /api proxy target is baked into the build (Next rewrites).
-# NEXT_PUBLIC_API_URL is left empty so the browser uses same-origin /api.
 ARG API_URL_INTERNAL=http://api:8000
 ENV API_URL_INTERNAL=$API_URL_INTERNAL
+# Public API base used by the browser. Empty = same-origin /api proxy;
+# in prod it's the API subdomain. NEXT_PUBLIC_* is inlined at build, so ARG.
+ARG NEXT_PUBLIC_API_URL=""
+ENV NEXT_PUBLIC_API_URL=$NEXT_PUBLIC_API_URL
 RUN npm run build
 
 # ---------- runner ----------
